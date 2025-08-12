@@ -192,35 +192,83 @@
         <!-- Profit/Loss Calculation Section -->
         <section class="profit-loss-section">
             <div class="profit-loss-header">
-                <h2>Profit/Loss Calculation</h2>
-                <button id="clearProfitLoss" class="clear-history-btn">
-                    Clear Saved Transactions
-                    <i class="fas fa-trash-alt" aria-hidden="true"></i>
-                </button>
+                <h2>Profit/Loss Analysis</h2>
+                <div class="profit-loss-actions">
+                    <button id="clearProfitLoss" class="clear-history-btn">
+                        Clear Transactions
+                        <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                    </button>
+                </div>
             </div>
             <div class="profit-loss-content">
-                <div class="transaction-group">
-                    <h3>Buy Transaction</h3>
-                    <div id="buyTransaction" class="transaction-details">
-                        <p>No buy transaction saved</p>
+                <div class="transaction-comparison">
+                    <div class="transaction-group buy-transaction">
+                        <div class="transaction-header">
+                            <h3><i class="fas fa-arrow-down transaction-icon buy-icon"></i> Buy Transaction</h3>
+                            <span class="transaction-status" id="buyStatus">Not Saved</span>
+                        </div>
+                        <div id="buyTransaction" class="transaction-details">
+                            <div class="transaction-placeholder">
+                                <i class="fas fa-shopping-cart placeholder-icon"></i>
+                                <p>No buy transaction saved</p>
+                                <button id="saveAsBuy" class="save-transaction-btn" disabled>
+                                    Save Current Calculation
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <button id="saveAsBuy" class="save-transaction-btn" disabled>
-                        Save Current Calculation as Buy
-                    </button>
-                </div>
-                <div class="transaction-group">
-                    <h3>Sell Transaction</h3>
-                    <div id="sellTransaction" class="transaction-details">
-                        <p>No sell transaction saved</p>
+                    <div class="transaction-group sell-transaction">
+                        <div class="transaction-header">
+                            <h3><i class="fas fa-arrow-up transaction-icon sell-icon"></i> Sell Transaction</h3>
+                            <span class="transaction-status" id="sellStatus">Not Saved</span>
+                        </div>
+                        <div id="sellTransaction" class="transaction-details">
+                            <div class="transaction-placeholder">
+                                <i class="fas fa-money-bill-wave placeholder-icon"></i>
+                                <p>No sell transaction saved</p>
+                                <button id="saveAsSell" class="save-transaction-btn" disabled>
+                                    Save Current Calculation
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <button id="saveAsSell" class="save-transaction-btn" disabled>
-                        Save Current Calculation as Sell
-                    </button>
                 </div>
                 <div class="profit-loss-result">
-                    <h3>Profit/Loss Result</h3>
+                    <div class="result-header">
+                        <h3>Profit/Loss Summary</h3>
+                        <div class="result-indicators">
+                            <span class="indicator" id="profitIndicator">Profit: <span id="profitValue">-</span></span>
+                            <span class="indicator" id="roiIndicator">ROI: <span id="roiValue">-</span></span>
+                        </div>
+                    </div>
                     <div id="profitLossResult" class="result-details">
-                        <p>Save both buy and sell transactions to calculate profit/loss</p>
+                        <div class="result-placeholder">
+                            <i class="fas fa-calculator result-placeholder-icon"></i>
+                            <p>Save both buy and sell transactions to calculate profit/loss</p>
+                        </div>
+                        <div class="result-content hidden">
+                            <div class="result-visualization">
+                                <div class="progress-container">
+                                    <div class="progress-bar" id="profitLossBar">
+                                        <div class="progress-fill"></div>
+                                    </div>
+                                </div>
+                                <div class="result-breakdown">
+                                    <div class="breakdown-item">
+                                        <span class="label">Total Investment</span>
+                                        <span class="value" id="totalInvestment">-</span>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span class="label">Total Return</span>
+                                        <span class="value" id="totalReturn">-</span>
+                                    </div>
+                                    <div class="breakdown-item result-total">
+                                        <span class="label">Net Result</span>
+                                        <span class="value" id="netResult">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

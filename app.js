@@ -23,6 +23,16 @@ const clearProfitLossBtn = document.getElementById('clearProfitLoss');
 const buyTransactionEl = document.getElementById('buyTransaction');
 const sellTransactionEl = document.getElementById('sellTransaction');
 const profitLossResultEl = document.getElementById('profitLossResult');
+const buyStatusEl = document.getElementById('buyStatus');
+const sellStatusEl = document.getElementById('sellStatus');
+const profitValueEl = document.getElementById('profitValue');
+const roiValueEl = document.getElementById('roiValue');
+const totalInvestmentEl = document.getElementById('totalInvestment');
+const totalReturnEl = document.getElementById('totalReturn');
+const netResultEl = document.getElementById('netResult');
+const progressFillEl = document.querySelector('.progress-fill');
+const resultContentEl = document.querySelector('.result-content');
+const resultPlaceholderEl = document.querySelector('.result-placeholder');
 const toggleChart = document.getElementById('toggleChart');
 const chartContainer = document.querySelector('.chart-container');
 
@@ -386,6 +396,27 @@ function populateResults(results) {
         saveAsSellBtn.onclick = () => saveSellTransaction(calculation, results);
     }
     
+    // Update save buttons in transaction placeholders if they exist
+    const newSaveAsBuyBtn = document.getElementById('saveAsBuy');
+    if (newSaveAsBuyBtn) {
+        if (results.orderType === 'buy') {
+            newSaveAsBuyBtn.disabled = false;
+            newSaveAsBuyBtn.onclick = () => saveBuyTransaction(calculation, results);
+        } else {
+            newSaveAsBuyBtn.disabled = true;
+        }
+    }
+    
+    const newSaveAsSellBtn = document.getElementById('saveAsSell');
+    if (newSaveAsSellBtn) {
+        if (results.orderType === 'sell') {
+            newSaveAsSellBtn.disabled = false;
+            newSaveAsSellBtn.onclick = () => saveSellTransaction(calculation, results);
+        } else {
+            newSaveAsSellBtn.disabled = true;
+        }
+    }
+    
     saveToHistory(calculation);
 }
 
@@ -565,8 +596,22 @@ function updateProfitLossDisplay() {
                 <div class="transaction-amount">${formatCurrency(savedBuyTransaction.netAmount, 'RM')} (${formatCurrency(savedBuyTransaction.netAmountForeign, savedBuyTransaction.currency)})</div>
             </div>
         `;
+        buyStatusEl.textContent = 'Saved';
+        buyStatusEl.style.backgroundColor = 'var(--success-color)';
+        buyStatusEl.style.color = 'white';
     } else {
-        buyTransactionEl.innerHTML = '<p>No buy transaction saved</p>';
+        buyTransactionEl.innerHTML = `
+            <div class="transaction-placeholder">
+                <i class="fas fa-shopping-cart placeholder-icon"></i>
+                <p>No buy transaction saved</p>
+                <button id="saveAsBuy" class="save-transaction-btn" disabled>
+                    Save Current Calculation
+                </button>
+            </div>
+        `;
+        buyStatusEl.textContent = 'Not Saved';
+        buyStatusEl.style.backgroundColor = 'var(--border-color)';
+        buyStatusEl.style.color = 'var(--text-secondary)';
     }
 
     // Update sell transaction display
@@ -578,8 +623,22 @@ function updateProfitLossDisplay() {
                 <div class="transaction-amount">${formatCurrency(savedSellTransaction.netAmount, 'RM')} (${formatCurrency(savedSellTransaction.netAmountForeign, savedSellTransaction.currency)})</div>
             </div>
         `;
+        sellStatusEl.textContent = 'Saved';
+        sellStatusEl.style.backgroundColor = 'var(--error-color)';
+        sellStatusEl.style.color = 'white';
     } else {
-        sellTransactionEl.innerHTML = '<p>No sell transaction saved</p>';
+        sellTransactionEl.innerHTML = `
+            <div class="transaction-placeholder">
+                <i class="fas fa-money-bill-wave placeholder-icon"></i>
+                <p>No sell transaction saved</p>
+                <button id="saveAsSell" class="save-transaction-btn" disabled>
+                    Save Current Calculation
+                </button>
+            </div>
+        `;
+        sellStatusEl.textContent = 'Not Saved';
+        sellStatusEl.style.backgroundColor = 'var(--border-color)';
+        sellStatusEl.style.color = 'var(--text-secondary)';
     }
 
     // Calculate and display profit/loss
@@ -592,17 +651,57 @@ function updateProfitLossDisplay() {
         const profitLossClass = isProfit ? 'profit-value' : 'loss-value';
         const profitLossText = isProfit ? 'Profit' : 'Loss';
         
-        profitLossResultEl.innerHTML = `
-            <div class="profit-loss-value ${profitLossClass}">
-                ${formatCurrency(Math.abs(profitLoss), 'RM')}
-            </div>
-            <div class="profit-loss-value ${profitLossClass}">
-                ${formatCurrency(Math.abs(profitLossForeign), savedSellTransaction.currency)}
-            </div>
-            <div>${profitLossText}</div>
-        `;
+        // Calculate ROI
+        const totalInvestment = Math.abs(savedBuyTransaction.netAmount);
+        const roi = (Math.abs(profitLoss) / totalInvestment) * 100;
+        
+        // Update indicators
+        profitValueEl.textContent = formatCurrency(Math.abs(profitLoss), 'RM');
+        roiValueEl.textContent = roi.toFixed(2) + '%';
+        
+        // Update breakdown values
+        totalInvestmentEl.textContent = formatCurrency(totalInvestment, 'RM');
+        totalReturnEl.textContent = formatCurrency(Math.abs(savedSellTransaction.netAmount), 'RM');
+        netResultEl.textContent = formatCurrency(Math.abs(profitLoss), 'RM');
+        netResultEl.style.color = isProfit ? 'var(--success-color)' : 'var(--error-color)';
+        
+        // Update progress bar
+        const maxAmount = Math.max(totalInvestment, Math.abs(savedSellTransaction.netAmount));
+        const progressPercentage = (Math.abs(profitLoss) / maxAmount) * 100;
+        progressFillEl.style.width = Math.min(progressPercentage, 100) + '%';
+        progressFillEl.style.backgroundColor = isProfit ? 'var(--success-color)' : 'var(--error-color)';
+        
+        // Show result content and hide placeholder
+        resultContentEl.classList.remove('hidden');
+        resultPlaceholderEl.classList.add('hidden');
     } else {
-        profitLossResultEl.innerHTML = '<p>Save both buy and sell transactions to calculate profit/loss</p>';
+        // Show placeholder and hide result content
+        resultContentEl.classList.add('hidden');
+        resultPlaceholderEl.classList.remove('hidden');
+        
+        // Reset indicators
+        profitValueEl.textContent = '-';
+        roiValueEl.textContent = '-';
+        totalInvestmentEl.textContent = '-';
+        totalReturnEl.textContent = '-';
+        netResultEl.textContent = '-';
+        netResultEl.style.color = 'inherit';
+        progressFillEl.style.width = '0%';
+    }
+    
+    // Re-attach event listeners for dynamically created buttons
+    if (!savedBuyTransaction) {
+        const newSaveAsBuyBtn = document.getElementById('saveAsBuy');
+        if (newSaveAsBuyBtn) {
+            newSaveAsBuyBtn.disabled = true;
+        }
+    }
+    
+    if (!savedSellTransaction) {
+        const newSaveAsSellBtn = document.getElementById('saveAsSell');
+        if (newSaveAsSellBtn) {
+            newSaveAsSellBtn.disabled = true;
+        }
     }
 }
 
@@ -684,6 +783,9 @@ function clearHistory() {
 
 // Add event listener for clear history button
 clearHistoryBtn.addEventListener('click', clearHistory);
+
+// Add event listener for clear profit/loss button
+clearProfitLossBtn.addEventListener('click', clearProfitLoss);
 
 // Initialize all app functions
 document.addEventListener('DOMContentLoaded', () => {

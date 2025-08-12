@@ -781,3 +781,288 @@ input:focus {
 .chart-toggle-wrapper .toggle-text {
     font-size: 0.9rem;
 }
+
+/* Profit/Loss Section Enhancements */
+.profit-loss-section {
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-2);
+    margin-top: 3rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.profit-loss-section:hover {
+    box-shadow: var(--shadow-3);
+}
+
+.profit-loss-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.profit-loss-header h2 {
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .profit-loss-header h2 {
+    color: var(--primary-light);
+}
+
+.profit-loss-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.profit-loss-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.transaction-comparison {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.transaction-group {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.transaction-group:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-1);
+}
+
+.buy-transaction {
+    border-top: 4px solid var(--success-color);
+}
+
+.sell-transaction {
+    border-top: 4px solid var(--error-color);
+}
+
+.transaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--input-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.transaction-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.transaction-icon {
+    font-size: 0.9rem;
+}
+
+.buy-icon {
+    color: var(--success-color);
+}
+
+.sell-icon {
+    color: var(--error-color);
+}
+
+.transaction-status {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+.transaction-details {
+    min-height: 180px;
+    padding: 1rem;
+    background-color: var(--bg-primary);
+}
+
+.transaction-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.placeholder-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--border-color);
+}
+
+.transaction-placeholder p {
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.transaction-info {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.transaction-info > div {
+    margin-bottom: 0.5rem;
+}
+
+.transaction-amount {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.profit-loss-result {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--input-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.result-header h3 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.result-indicators {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.85rem;
+}
+
+.indicator {
+    background-color: var(--border-color);
+    color: var(--text-secondary);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+}
+
+.result-details {
+    flex-grow: 1;
+    min-height: 200px;
+    padding: 1rem;
+    background-color: var(--bg-primary);
+}
+
+.result-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.result-placeholder-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--border-color);
+}
+
+.result-content {
+    height: 100%;
+}
+
+.progress-container {
+    margin: 1rem 0;
+}
+
+.progress-bar {
+    height: 12px;
+    background-color: var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 6px;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.result-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--input-bg);
+}
+
+.breakdown-item.result-total {
+    background-color: var(--primary-light);
+    font-weight: 600;
+}
+
+[data-theme="dark"] .breakdown-item.result-total {
+    background-color: var(--primary-dark);
+    color: white;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .profit-loss-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .profit-loss-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .profit-loss-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .result-indicators {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
