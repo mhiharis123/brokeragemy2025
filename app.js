@@ -655,14 +655,21 @@ function updateProfitLossDisplay() {
         const totalInvestment = Math.abs(savedBuyTransaction.netAmount);
         const roi = (Math.abs(profitLoss) / totalInvestment) * 100;
         
+        // For losses, make ROI negative
+        const displayRoi = isProfit ? roi : -roi;
+        
         // Update indicators
-        profitValueEl.textContent = formatCurrency(Math.abs(profitLoss), 'RM');
-        roiValueEl.textContent = roi.toFixed(2) + '%';
+        const profitIndicatorEl = document.getElementById('profitIndicator');
+        profitIndicatorEl.textContent = profitLossText + ': ';
+        profitIndicatorEl.appendChild(profitValueEl);
+        profitValueEl.textContent = formatCurrency(profitLoss, 'RM');
+        profitValueEl.className = profitLossClass;
+        roiValueEl.textContent = displayRoi.toFixed(2) + '%';
         
         // Update breakdown values
         totalInvestmentEl.textContent = formatCurrency(totalInvestment, 'RM');
         totalReturnEl.textContent = formatCurrency(Math.abs(savedSellTransaction.netAmount), 'RM');
-        netResultEl.textContent = formatCurrency(Math.abs(profitLoss), 'RM');
+        netResultEl.textContent = formatCurrency(profitLoss, 'RM');
         netResultEl.style.color = isProfit ? 'var(--success-color)' : 'var(--error-color)';
         
         // Update progress bar
@@ -680,7 +687,11 @@ function updateProfitLossDisplay() {
         resultPlaceholderEl.classList.remove('hidden');
         
         // Reset indicators
+        const profitIndicatorEl = document.getElementById('profitIndicator');
+        profitIndicatorEl.textContent = 'Profit: ';
+        profitIndicatorEl.appendChild(profitValueEl);
         profitValueEl.textContent = '-';
+        profitValueEl.className = '';
         roiValueEl.textContent = '-';
         totalInvestmentEl.textContent = '-';
         totalReturnEl.textContent = '-';
