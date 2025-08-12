@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="description" content="Brokerage Calculator - Calculate fees for different markets and trade types">
+    <meta name="theme-color" content="#6366F1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
+    <title>Brokerage Calculator</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Brokerage Calculator</h1>
+    </header>
+
+    <main class="container">
+        <div class="calculator-wrapper">
+            <div class="calculator-grid">
+                <!-- Form Section -->
+                <section class="form-section">
+                    <form id="calculatorForm" class="calculator-form">
+                        <div class="form-group">
+                            <label for="market">Market</label>
+                            <div class="select-wrapper">
+                                <select id="market" name="market" required>
+                                    <option value="BURSA">BURSA</option>
+                                    <option value="US">US</option>
+                                    <option value="HKEX">HKEX</option>
+                                    <option value="SGX">SGX</option>
+                                    <option value="IDX">IDX</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tradeType">Trade Type</label>
+                                <div class="select-wrapper">
+                                    <select id="tradeType" name="tradeType" required>
+                                        <option value="online">Online</option>
+                                        <option value="offline">Offline</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="orderType">Order Type</label>
+                                <div class="select-wrapper">
+                                    <select id="orderType" name="orderType" required>
+                                        <option value="buy">Buy</option>
+                                        <option value="sell">Sell</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="price">Price</label>
+                                <div class="input-with-currency">
+                                    <span class="currency-symbol" id="priceSymbol">RM</span>
+                                    <input type="number" id="price" name="price" step="0.00001" min="0" required oninvalid="this.setCustomValidity('Please round the price to maximum 5 decimal places')" oninput="this.setCustomValidity('')">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="quantity">Quantity</label>
+                                <input type="number" id="quantity" name="quantity" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group fx-rate-group hidden">
+                            <label for="fxRate">FX Rate</label>
+                            <div class="input-with-info">
+                                <input type="number" id="fxRate" name="fxRate" step="0.0001" min="0" required>
+                                <div class="tooltip">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                    <span class="tooltiptext">Please enter the current FX rate</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group custom-brokerage-group">
+                            <div class="toggle-wrapper">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="useCustomBrokerage" name="useCustomBrokerage">
+                                    <span class="toggle-switch"></span>
+                                    <span class="toggle-text">Custom Brokerage</span>
+                                </label>
+                                <div class="tooltip">
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                    <span class="tooltiptext">Override default brokerage rates with custom values</span>
+                                </div>
+                            </div>
+                            <div id="customBrokerageFields" class="custom-brokerage-fields" style="display: none;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="minBrokerage">Minimum Brokerage</label>
+                                        <div class="input-with-currency">
+                                            <span class="currency-symbol" id="minBrokerageSymbol">RM</span>
+                                            <input type="number" 
+                                                id="minBrokerage" 
+                                                name="minBrokerage" 
+                                                step="0.01" 
+                                                min="0"
+                                                placeholder="Enter minimum amount"
+                                                title="Please enter the minimum brokerage amount">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="brokeragePercentage">Brokerage %</label>
+                                        <div class="input-with-symbol">
+                                            <input type="number" 
+                                                id="brokeragePercentage" 
+                                                name="brokeragePercentage" 
+                                                step="0.001" 
+                                                min="0.001"
+                                                max="99.999"
+                                                placeholder="Enter percentage"
+                                                title="Please enter a percentage between 0 and 100">
+                                            <span class="symbol-right">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="submit" class="calculate-btn">
+                                Calculate
+                                <i class="fas fa-calculator" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Results Section -->
+                <section id="results" class="results-section">
+                    <div class="results-header">
+                        <h2>Calculation Results</h2>
+                        <div class="currency-headers">
+                            <div class="details-column">Details</div>
+                            <div class="base-currency">Base Currency</div>
+                            <div class="rm-currency">RM Equivalent</div>
+                        </div>
+                    </div>
+                    <div class="results-grid">
+                        <!-- Results will be populated by JavaScript -->
+                    </div>
+                    <div class="toggle-wrapper chart-toggle-wrapper">
+                        <label class="toggle-label">
+                            <input type="checkbox" id="toggleChart" checked>
+                            <span class="toggle-switch"></span>
+                            <span class="toggle-text">Show Chart</span>
+                        </label>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="feeChart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Historical Results Section -->
+        <section class="historical-results">
+            <div class="historical-header">
+                <h2>Calculation History</h2>
+                <button id="clearHistory" class="clear-history-btn">
+                    Clear History
+                    <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="historical-grid">
+                <!-- Historical results will be populated by JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Profit/Loss Calculation Section -->
+        <section class="profit-loss-section">
+            <div class="profit-loss-header">
+                <h2>Profit/Loss Calculation</h2>
+                <button id="clearProfitLoss" class="clear-history-btn">
+                    Clear Saved Transactions
+                    <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="profit-loss-content">
+                <div class="transaction-group">
+                    <h3>Buy Transaction</h3>
+                    <div id="buyTransaction" class="transaction-details">
+                        <p>No buy transaction saved</p>
+                    </div>
+                    <button id="saveAsBuy" class="save-transaction-btn" disabled>
+                        Save Current Calculation as Buy
+                    </button>
+                </div>
+                <div class="transaction-group">
+                    <h3>Sell Transaction</h3>
+                    <div id="sellTransaction" class="transaction-details">
+                        <p>No sell transaction saved</p>
+                    </div>
+                    <button id="saveAsSell" class="save-transaction-btn" disabled>
+                        Save Current Calculation as Sell
+                    </button>
+                </div>
+                <div class="profit-loss-result">
+                    <h3>Profit/Loss Result</h3>
+                    <div id="profitLossResult" class="result-details">
+                        <p>Save both buy and sell transactions to calculate profit/loss</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <p>Created by Haris on March 2025 (Version Updated 1 August 2025)</p>
+    </footer>
+
+    <script type="module" src="calculator.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
