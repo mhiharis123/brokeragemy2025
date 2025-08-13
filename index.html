@@ -3,135 +3,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-    <meta name="description" content="Brokerage Calculator - Calculate fees for different markets and trade types">
-    <meta name="theme-color" content="#6366F1">
+    <meta name="description" content="Modern Brokerage Calculator - Calculate trading fees across multiple markets with advanced analytics">
+    <meta name="theme-color" content="#0284c7">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="format-detection" content="telephone=no">
-    <title>Brokerage Calculator</title>
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Brokerage Calculator - Modern Trading Fee Calculator">
+    <meta property="og:description" content="Calculate trading fees across BURSA, US, HKEX, SGX, and IDX markets with advanced profit/loss analysis">
+    <meta property="og:type" content="website">
+    
+    <title>Brokerage Calculator - Modern Trading Fee Calculator</title>
+    
+    <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="manifest" href="site.webmanifest">
+    
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    
+    <!-- Module Scripts -->
     <script type="module" src="app.js" defer></script>
 </head>
 <body>
+    <!-- Header Section -->
     <header>
-        <h1>Brokerage Calculator</h1>
+        <h1>
+            <i class="fas fa-chart-line" style="margin-right: 0.5rem; font-size: 0.8em;"></i>
+            Brokerage Calculator
+        </h1>
+        <p style="color: var(--color-text-secondary); font-size: var(--text-lg); margin-top: var(--space-2);">
+            Modern trading fee calculator with advanced analytics
+        </p>
     </header>
 
     <main class="container">
-        <div class="calculator-wrapper">
+        <!-- Main Calculator Section -->
+        <section class="calculator-wrapper" role="main" aria-label="Fee Calculator">
             <div class="calculator-grid">
-                <!-- Form Section -->
-                <section class="form-section">
-                    <form id="calculatorForm" class="calculator-form">
+                <!-- Calculator Form -->
+                <div class="form-section">
+                    <div class="form-header">
+                        <h2 style="font-size: var(--text-2xl); font-weight: 700; color: var(--color-text-primary); margin-bottom: var(--space-4);">
+                            <i class="fas fa-calculator" style="margin-right: var(--space-2); color: var(--color-primary);"></i>
+                            Calculate Fees
+                        </h2>
+                        <p style="color: var(--color-text-secondary); font-size: var(--text-sm); margin-bottom: var(--space-8);">
+                            Enter your trade details to calculate comprehensive brokerage fees
+                        </p>
+                    </div>
+                    
+                    <form id="calculatorForm" class="calculator-form" novalidate>
+                        <!-- Market Selection -->
                         <div class="form-group">
-                            <label for="market">Market</label>
+                            <label for="market">
+                                <i class="fas fa-globe-americas" style="margin-right: var(--space-1);"></i>
+                                Market
+                            </label>
                             <div class="select-wrapper">
-                                <select id="market" name="market" required>
-                                    <option value="BURSA">BURSA</option>
-                                    <option value="US">US</option>
-                                    <option value="HKEX">HKEX</option>
-                                    <option value="SGX">SGX</option>
-                                    <option value="IDX">IDX</option>
+                                <select id="market" name="market" required aria-describedby="market-help">
+                                    <option value="BURSA">🇲🇾 BURSA Malaysia</option>
+                                    <option value="US">🇺🇸 US Markets</option>
+                                    <option value="HKEX">🇭🇰 Hong Kong Exchange</option>
+                                    <option value="SGX">🇸🇬 Singapore Exchange</option>
+                                    <option value="IDX">🇮🇩 Indonesia Exchange</option>
                                 </select>
                             </div>
+                            <small id="market-help" style="color: var(--color-text-tertiary); font-size: var(--text-xs);">
+                                Select your trading market
+                            </small>
                         </div>
 
+                        <!-- Trade Configuration -->
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="tradeType">Trade Type</label>
+                                <label for="tradeType">
+                                    <i class="fas fa-laptop" style="margin-right: var(--space-1);"></i>
+                                    Trade Type
+                                </label>
                                 <div class="select-wrapper">
                                     <select id="tradeType" name="tradeType" required>
-                                        <option value="online">Online</option>
-                                        <option value="offline">Offline</option>
+                                        <option value="online">💻 Online Trading</option>
+                                        <option value="offline">🏢 Offline Trading</option>
                                     </select>
                                 </div>
                             </div>
 
                             <div class="form-group">
-                                <label for="orderType">Order Type</label>
+                                <label for="orderType">
+                                    <i class="fas fa-exchange-alt" style="margin-right: var(--space-1);"></i>
+                                    Order Type
+                                </label>
                                 <div class="select-wrapper">
                                     <select id="orderType" name="orderType" required>
-                                        <option value="buy">Buy</option>
-                                        <option value="sell">Sell</option>
+                                        <option value="buy">📈 Buy Order</option>
+                                        <option value="sell">📉 Sell Order</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
 
+                        <!-- Price and Quantity -->
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="price">Price</label>
+                                <label for="price">
+                                    <i class="fas fa-dollar-sign" style="margin-right: var(--space-1);"></i>
+                                    Share Price
+                                </label>
                                 <div class="input-with-currency">
                                     <span class="currency-symbol" id="priceSymbol">RM</span>
-                                    <input type="number" id="price" name="price" step="0.00001" min="0" required oninvalid="this.setCustomValidity('Please round the price to maximum 5 decimal places')" oninput="this.setCustomValidity('')">
+                                    <input 
+                                        type="number" 
+                                        id="price" 
+                                        name="price" 
+                                        step="0.00001" 
+                                        min="0.00001" 
+                                        required 
+                                        placeholder="0.00000"
+                                        aria-describedby="price-help"
+                                    >
                                 </div>
+                                <small id="price-help" style="color: var(--color-text-tertiary); font-size: var(--text-xs);">
+                                    Price per share (up to 5 decimal places)
+                                </small>
                             </div>
 
                             <div class="form-group">
-                                <label for="quantity">Quantity</label>
-                                <input type="number" id="quantity" name="quantity" min="1" required>
+                                <label for="quantity">
+                                    <i class="fas fa-layer-group" style="margin-right: var(--space-1);"></i>
+                                    Quantity
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="quantity" 
+                                    name="quantity" 
+                                    min="1" 
+                                    required 
+                                    placeholder="1000"
+                                    aria-describedby="quantity-help"
+                                >
+                                <small id="quantity-help" style="color: var(--color-text-tertiary); font-size: var(--text-xs);">
+                                    Number of shares
+                                </small>
                             </div>
                         </div>
 
+                        <!-- FX Rate (Hidden by default) -->
                         <div class="form-group fx-rate-group hidden">
-                            <label for="fxRate">FX Rate</label>
+                            <label for="fxRate">
+                                <i class="fas fa-coins" style="margin-right: var(--space-1);"></i>
+                                Exchange Rate
+                            </label>
                             <div class="input-with-info">
-                                <input type="number" id="fxRate" name="fxRate" step="0.0001" min="0" required>
+                                <input 
+                                    type="number" 
+                                    id="fxRate" 
+                                    name="fxRate" 
+                                    step="0.0001" 
+                                    min="0.0001" 
+                                    placeholder="4.7500"
+                                    aria-describedby="fx-help"
+                                >
                                 <div class="tooltip">
                                     <i class="fas fa-info-circle" aria-hidden="true"></i>
-                                    <span class="tooltiptext">Please enter the current FX rate</span>
+                                    <span class="tooltiptext">Current exchange rate to Malaysian Ringgit (RM)</span>
                                 </div>
                             </div>
+                            <small id="fx-help" style="color: var(--color-text-tertiary); font-size: var(--text-xs);">
+                                Current FX rate (Foreign Currency to RM)
+                            </small>
                         </div>
 
+                        <!-- Custom Brokerage -->
                         <div class="form-group custom-brokerage-group">
                             <div class="toggle-wrapper">
                                 <label class="toggle-label">
                                     <input type="checkbox" id="useCustomBrokerage" name="useCustomBrokerage">
                                     <span class="toggle-switch"></span>
-                                    <span class="toggle-text">Custom Brokerage</span>
+                                    <span class="toggle-text">
+                                        <i class="fas fa-cogs" style="margin-right: var(--space-1);"></i>
+                                        Custom Brokerage Rates
+                                    </span>
                                 </label>
                                 <div class="tooltip">
                                     <i class="fas fa-info-circle" aria-hidden="true"></i>
-                                    <span class="tooltiptext">Override default brokerage rates with custom values</span>
+                                    <span class="tooltiptext">Override default brokerage rates with your custom values</span>
                                 </div>
                             </div>
-                            <div id="customBrokerageFields" class="custom-brokerage-fields" style="display: none;">
+                            
+                            <div id="customBrokerageFields" class="custom-brokerage-fields">
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label for="minBrokerage">Minimum Brokerage</label>
+                                        <label for="minBrokerage">Minimum Fee</label>
                                         <div class="input-with-currency">
                                             <span class="currency-symbol" id="minBrokerageSymbol">RM</span>
-                                            <input type="number" 
+                                            <input 
+                                                type="number" 
                                                 id="minBrokerage" 
                                                 name="minBrokerage" 
                                                 step="0.01" 
                                                 min="0"
-                                                placeholder="Enter minimum amount"
-                                                title="Please enter the minimum brokerage amount">
+                                                placeholder="8.00"
+                                            >
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label for="brokeragePercentage">Brokerage %</label>
+                                        <label for="brokeragePercentage">Fee Percentage</label>
                                         <div class="input-with-symbol">
-                                            <input type="number" 
+                                            <input 
+                                                type="number" 
                                                 id="brokeragePercentage" 
                                                 name="brokeragePercentage" 
                                                 step="0.001" 
                                                 min="0.001"
                                                 max="99.999"
-                                                placeholder="Enter percentage"
-                                                title="Please enter a percentage between 0 and 100">
+                                                placeholder="0.100"
+                                            >
                                             <span class="symbol-right">%</span>
                                         </div>
                                     </div>
@@ -139,130 +239,181 @@
                             </div>
                         </div>
 
+                        <!-- Submit Button -->
                         <div class="button-group">
-                            <button type="submit" class="calculate-btn">
-                                Calculate
-                                <i class="fas fa-calculator" aria-hidden="true"></i>
+                            <button type="submit" class="calculate-btn" aria-describedby="calc-help">
+                                <span>Calculate Fees</span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </button>
+                            <small id="calc-help" style="color: var(--color-text-tertiary); font-size: var(--text-xs); text-align: center; margin-top: var(--space-2); display: block;">
+                                All calculations are performed locally - no data is sent to servers
+                            </small>
                         </div>
                     </form>
-                </section>
+                </div>
 
                 <!-- Results Section -->
-                <section id="results" class="results-section">
+                <section id="results" class="results-section" aria-live="polite" aria-label="Calculation Results">
                     <div class="results-header">
-                        <h2>Calculation Results</h2>
-                        <div class="currency-headers">
-                            <div class="details-column">Details</div>
-                            <div class="base-currency">Base Currency</div>
-                            <div class="rm-currency">RM Equivalent</div>
-                        </div>
+                        <h2>
+                            <i class="fas fa-receipt" style="margin-right: var(--space-2);"></i>
+                            Fee Breakdown
+                        </h2>
+                        <p style="color: var(--color-text-secondary); font-size: var(--text-sm);">
+                            Comprehensive analysis of your trading costs
+                        </p>
                     </div>
-                    <div class="results-grid">
-                        <!-- Results will be populated by JavaScript -->
+                    
+                    <div class="currency-headers">
+                        <div class="details-column">Fee Component</div>
+                        <div class="base-currency">Base Currency</div>
+                        <div class="rm-currency">RM Equivalent</div>
                     </div>
+                    
+                    <div class="results-grid" role="table" aria-label="Fee breakdown table">
+                        <!-- Results populated by JavaScript -->
+                    </div>
+                    
+                    <!-- Chart Toggle -->
                     <div class="toggle-wrapper chart-toggle-wrapper">
                         <label class="toggle-label">
                             <input type="checkbox" id="toggleChart" checked>
                             <span class="toggle-switch"></span>
-                            <span class="toggle-text">Show Chart</span>
+                            <span class="toggle-text">
+                                <i class="fas fa-chart-pie" style="margin-right: var(--space-1);"></i>
+                                Visual Breakdown
+                            </span>
                         </label>
                     </div>
-                    <div class="chart-container">
-                        <canvas id="feeChart"></canvas>
+                    
+                    <!-- Chart Container -->
+                    <div class="chart-container" aria-label="Fee breakdown chart">
+                        <canvas id="feeChart" role="img" aria-label="Pie chart showing fee distribution"></canvas>
                     </div>
                 </section>
             </div>
-        </div>
+        </section>
 
-        <!-- Historical Results Section -->
-        <section class="historical-results">
+        <!-- Transaction History -->
+        <section class="historical-results" aria-label="Calculation History">
             <div class="historical-header">
-                <h2>Calculation History</h2>
-                <button id="clearHistory" class="clear-history-btn">
-                    Clear History
+                <h2>
+                    <i class="fas fa-history" style="margin-right: var(--space-2);"></i>
+                    Calculation History
+                </h2>
+                <button id="clearHistory" class="clear-history-btn" aria-label="Clear all calculation history">
                     <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                    Clear History
                 </button>
             </div>
-            <div class="historical-grid">
-                <!-- Historical results will be populated by JavaScript -->
+            <div class="historical-grid" role="list" aria-label="Previous calculations">
+                <!-- Historical results populated by JavaScript -->
             </div>
         </section>
         
-        <!-- Profit/Loss Calculation Section -->
-        <section class="profit-loss-section">
+        <!-- Profit/Loss Analysis -->
+        <section class="profit-loss-section" aria-label="Profit Loss Analysis">
             <div class="profit-loss-header">
-                <h2>Profit/Loss Analysis</h2>
+                <h2>
+                    <i class="fas fa-chart-line" style="margin-right: var(--space-2);"></i>
+                    Profit/Loss Analysis
+                </h2>
                 <div class="profit-loss-actions">
-                    <button id="clearProfitLoss" class="clear-history-btn">
-                        Clear Transactions
+                    <button id="clearProfitLoss" class="clear-history-btn" aria-label="Clear saved transactions">
                         <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                        Clear Transactions
                     </button>
                 </div>
             </div>
+            
             <div class="profit-loss-content">
+                <!-- Transaction Comparison -->
                 <div class="transaction-comparison">
                     <div class="transaction-group buy-transaction">
                         <div class="transaction-header">
-                            <h3><i class="fas fa-arrow-down transaction-icon buy-icon"></i> Buy Transaction</h3>
+                            <h3>
+                                <i class="fas fa-arrow-down transaction-icon buy-icon"></i>
+                                Buy Transaction
+                            </h3>
                             <span class="transaction-status" id="buyStatus">Not Saved</span>
                         </div>
-                        <div id="buyTransaction" class="transaction-details">
+                        <div id="buyTransaction" class="transaction-details" role="region" aria-label="Buy transaction details">
                             <div class="transaction-placeholder">
-                                <i class="fas fa-shopping-cart placeholder-icon"></i>
+                                <i class="fas fa-shopping-cart placeholder-icon" aria-hidden="true"></i>
                                 <p>No buy transaction saved</p>
                                 <button id="saveAsBuy" class="save-transaction-btn" disabled>
+                                    <i class="fas fa-save" style="margin-right: var(--space-1);"></i>
                                     Save Current Calculation
                                 </button>
                             </div>
                         </div>
                     </div>
+
                     <div class="transaction-group sell-transaction">
                         <div class="transaction-header">
-                            <h3><i class="fas fa-arrow-up transaction-icon sell-icon"></i> Sell Transaction</h3>
+                            <h3>
+                                <i class="fas fa-arrow-up transaction-icon sell-icon"></i>
+                                Sell Transaction
+                            </h3>
                             <span class="transaction-status" id="sellStatus">Not Saved</span>
                         </div>
-                        <div id="sellTransaction" class="transaction-details">
+                        <div id="sellTransaction" class="transaction-details" role="region" aria-label="Sell transaction details">
                             <div class="transaction-placeholder">
-                                <i class="fas fa-money-bill-wave placeholder-icon"></i>
+                                <i class="fas fa-money-bill-wave placeholder-icon" aria-hidden="true"></i>
                                 <p>No sell transaction saved</p>
                                 <button id="saveAsSell" class="save-transaction-btn" disabled>
+                                    <i class="fas fa-save" style="margin-right: var(--space-1);"></i>
                                     Save Current Calculation
                                 </button>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <!-- Profit/Loss Result -->
                 <div class="profit-loss-result">
                     <div class="result-header">
-                        <h3>Profit/Loss Summary</h3>
+                        <h3>
+                            <i class="fas fa-analytics" style="margin-right: var(--space-2);"></i>
+                            Summary
+                        </h3>
                         <div class="result-indicators">
-                            <span class="indicator" id="profitIndicator">Profit: <span id="profitValue">-</span></span>
-                            <span class="indicator" id="roiIndicator">ROI: <span id="roiValue">-</span></span>
+                            <span class="indicator" id="profitIndicator">
+                                <i class="fas fa-chart-line" style="margin-right: var(--space-1);"></i>
+                                Profit: <span id="profitValue">-</span>
+                            </span>
+                            <span class="indicator" id="roiIndicator">
+                                <i class="fas fa-percentage" style="margin-right: var(--space-1);"></i>
+                                ROI: <span id="roiValue">-</span>
+                            </span>
                         </div>
                     </div>
-                    <div id="profitLossResult" class="result-details">
+                    
+                    <div id="profitLossResult" class="result-details" role="region" aria-label="Profit loss calculation results">
                         <div class="result-placeholder">
-                            <i class="fas fa-calculator result-placeholder-icon"></i>
+                            <i class="fas fa-calculator result-placeholder-icon" aria-hidden="true"></i>
                             <p>Save both buy and sell transactions to calculate profit/loss</p>
+                            <small style="color: var(--color-text-tertiary); margin-top: var(--space-2); display: block;">
+                                Complete calculations will show detailed ROI analysis
+                            </small>
                         </div>
                         <div class="result-content hidden">
                             <div class="result-visualization">
                                 <div class="progress-container">
-                                    <div class="progress-bar" id="profitLossBar">
+                                    <div class="progress-bar" id="profitLossBar" role="progressbar" aria-label="Profit loss indicator">
                                         <div class="progress-fill"></div>
                                     </div>
                                 </div>
-                                <div class="result-breakdown">
-                                    <div class="breakdown-item">
+                                <div class="result-breakdown" role="table" aria-label="Financial breakdown">
+                                    <div class="breakdown-item" role="row">
                                         <span class="label">Total Investment</span>
                                         <span class="value" id="totalInvestment">-</span>
                                     </div>
-                                    <div class="breakdown-item">
+                                    <div class="breakdown-item" role="row">
                                         <span class="label">Total Return</span>
                                         <span class="value" id="totalReturn">-</span>
                                     </div>
-                                    <div class="breakdown-item result-total">
+                                    <div class="breakdown-item result-total" role="row">
                                         <span class="label">Net Result</span>
                                         <span class="value" id="netResult">-</span>
                                     </div>
@@ -275,10 +426,25 @@
         </section>
     </main>
     
+    <!-- Footer -->
     <footer class="footer">
-        <p>Created by Haris on March 2025 (Version Updated 1 August 2025)</p>
+        <div style="display: flex; justify-content: center; align-items: center; gap: var(--space-4); flex-wrap: wrap;">
+            <p>© 2025 Brokerage Calculator - Created by Haris</p>
+            <div style="display: flex; gap: var(--space-2); align-items: center;">
+                <span style="padding: var(--space-1) var(--space-2); background: var(--color-primary); color: white; border-radius: var(--radius-sm); font-size: var(--text-xs); font-weight: 600;">
+                    v2.0
+                </span>
+                <span style="color: var(--color-text-tertiary); font-size: var(--text-xs);">
+                    Modern UI Update
+                </span>
+            </div>
+        </div>
+        <p style="margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-tertiary);">
+            🔒 Privacy-focused • 🚀 No data collection • 💻 Works offline
+        </p>
     </footer>
 
+    <!-- Scripts -->
     <script type="module" src="calculator.js"></script>
     <script type="module" src="app.js"></script>
 </body>
